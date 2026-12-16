@@ -10,6 +10,7 @@
 
 [<img src="https://img.shields.io/static/v1?label=&message=wget&color=brightgreen" />](https://github.com/topics/wget)
 
+- [What is a Wget proxy?](#what-is-a-wget-proxy)
 - [How to install Wget](#how-to-install-wget)
 - [Running Wget](#running-wget)
 - [Downloading a single file](#downloading-a-single-file)
@@ -17,12 +18,29 @@
 - [Downloading multiple files](#downloading-multiple-files)
 - [Extracting links from a webpage](#extracting-links-from-a-webpage)
 - [Using proxies with Wget](#using-proxies-with-wget)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
 
 Wget is a popular command-line utility that can download files from the web. It’s part of the GNU Project and, as a result, commonly bundled with numerous Linux distributions.
 
 This article will provide you with an overview of this utility.
 
 For a detailed explanation, see our [blog post](https://oxylabs.io/blog/wget-proxy?utm_source=github&utm_medium=referral&utm_content=wget-proxy&groupid=877).
+
+## What is a Wget proxy?
+
+Wget is the GNU command-line downloader, and a Wget proxy is a proxy server it routes its requests
+through. Wget has no dedicated `--proxy` flag: it reads the `http_proxy`, `https_proxy` and
+`no_proxy` environment variables, or the same keys from a `.wgetrc` file, and `use_proxy=yes`
+switches the behaviour on.
+
+That gives you three levels of control — exported variables for a shell session, `-e` options for a
+single command, and `.wgetrc` for every invocation on the machine. This guide covers installing
+Wget, the download flags worth knowing, and then pointing it at
+[Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=wget-proxy&groupid=877) or [Datacenter Proxies](https://oxylabs.io/products/datacenter-proxies?utm_source=github&utm_medium=referral&utm_content=wget-proxy&groupid=877) with credentials.
 
 ## How to install Wget
 
@@ -192,3 +210,59 @@ $ wget -q -O- https://ip.oxylabs.io
 ```
 
 If you wish to learn more about wget, see our [blog post](https://oxylabs.io/blog/wget-proxy?utm_source=github&utm_medium=referral&utm_content=wget-proxy&groupid=877).
+
+## Practical use cases
+
+| Use case | What it shows |
+| --- | --- |
+| Downloading one file | A single `wget` call, and where the output lands |
+| Setting a User-Agent | The `--user-agent` flag on a request |
+| Downloading many files | `-i` with a list of URLs, and recursive download flags |
+| Extracting links | Pulling the links out of a fetched page from the command line |
+| Proxy on one command | `-e use_proxy=yes` with `http_proxy` and `https_proxy` set inline |
+| Proxy for every command | The same values written into `.wgetrc` or exported as variables |
+
+## Why choose Oxylabs?
+
+- **One of the largest proxy pools on the market:** 175M+ residential IPs across 195 countries, with country, city, state, ZIP, ASN and coordinate-level targeting.
+- **Protocols you already use:** HTTP, HTTPS and SOCKS5, authenticated with a username and password or by whitelisting your IP.
+- **Stability you can plan around:** an average 99.9% uptime, with 24/7 system maintenance by in-house engineers.
+- **Ethically sourced:** the residential pool is built from informed, consenting participants, and Oxylabs is a founding member of the Ethical Web Data Collection Initiative.
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### How do I use a proxy for just one Wget command?
+
+Pass the settings inline with `-e`, for example `wget -e use_proxy=yes -e http_proxy=http://USER:PASS@HOST:PORT <url>`. Nothing persists afterwards, which is what makes this the safe form to test with.
+
+### How do I make the proxy permanent?
+
+Put `use_proxy=on`, `http_proxy=` and `https_proxy=` into `~/.wgetrc`. Every Wget run on that account then uses it until you remove the lines.
+
+### How do I exclude a host from the proxy?
+
+Set `no_proxy` to a comma-separated list of hosts or domains. Wget contacts those directly even while the proxy variables are set.
+
+### Does Wget run JavaScript?
+
+No. Wget retrieves exactly what the server returns, so a page assembled in the browser arrives nearly empty. For those pages either drive a real browser or let [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=wget-proxy&groupid=877) render the page and hand back finished HTML.
+
+### My password has an `@` in it and the proxy fails — why?
+
+Because `@` separates the credentials from the host in a proxy URL. URL-encode it as `%40`, or use Wget's `--proxy-user` and `--proxy-password` options instead of inlining credentials.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=wget-proxy&groupid=877) — managed fetching, rendering and parsing, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=wget-proxy&groupid=877)
+- [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=wget-proxy&groupid=877) and [Datacenter Proxies](https://oxylabs.io/products/datacenter-proxies?utm_source=github&utm_medium=referral&utm_content=wget-proxy&groupid=877)
+- [How to use Wget with a proxy](https://oxylabs.io/blog/wget-proxy?utm_source=github&utm_medium=referral&utm_content=wget-proxy&groupid=877) — the full write-up
+- [Proxy integration guides](https://github.com/oxylabs/proxy-integrations) — the same setup in other tools and languages
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=wget-proxy&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials) — the full index of Oxylabs tutorial repositories
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=wget-proxy&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
